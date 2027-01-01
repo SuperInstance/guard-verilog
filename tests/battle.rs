@@ -1,6 +1,6 @@
 use std::env;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use frozen_guard::{check, eval, Expr};
@@ -32,7 +32,7 @@ fn work_dir(label: &str) -> PathBuf {
     dir
 }
 
-fn compile_g2005(verilog_path: &PathBuf, sim_path: &PathBuf, extra: Option<&PathBuf>) {
+fn compile_g2005(verilog_path: &PathBuf, sim_path: &Path, extra: Option<&PathBuf>) {
     let mut cmd = Command::new("/usr/bin/iverilog");
     cmd.args(["-g2005", "-o", sim_path.to_str().unwrap()]);
     if let Some(tb) = extra {
