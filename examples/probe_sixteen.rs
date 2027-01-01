@@ -24,10 +24,12 @@ fn play_oracle(encoding: u32) -> bool {
 }
 
 fn main() {
-    let out_dir =
-        PathBuf::from(env::args().nth(1).unwrap_or_else(|| {
-            std::env::temp_dir().join("guard-verilog-probe").display().to_string()
-        }));
+    let out_dir = PathBuf::from(env::args().nth(1).unwrap_or_else(|| {
+        std::env::temp_dir()
+            .join("guard-verilog-probe")
+            .display()
+            .to_string()
+    }));
     fs::create_dir_all(&out_dir).expect("probe dir");
 
     println!(

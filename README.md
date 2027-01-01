@@ -1,5 +1,7 @@
 # guard-verilog
 
+[Source](https://github.com/SuperInstance/guard-verilog) · [API docs](https://docs.rs/guard-verilog) · [crates.io](https://crates.io/crates/guard-verilog)
+
 `guard-verilog` lowers a checked `frozen-guard` Boolean expression to one scalar Verilog-2005 module. The module output matches that expression on every encoding of the stated width.
 
 This crate emits gates. It does not check the predicate, pack a table, derive a Prolog proof, or simulate the module. A matching Icarus run does not show that the predicate is the right policy, that sampled bits are real system state, or that a board was wired to those ports.
@@ -61,6 +63,13 @@ A successful emit shows that the caller marked the expression checked, the width
 2. Treat `checked` as a caller statement. This crate does not re-run the check.
 3. Drive `bit0` as encoding bit 0. Compare `out` with `frozen_guard::eval`.
 4. Read [docs/guide.md](docs/guide.md) for the lowering and [docs/agents.md](docs/agents.md) for the call contract.
+
+## Related crates
+
+- [`frozen-guard`](https://crates.io/crates/frozen-guard): builds and checks the rule this crate lowers
+- [`comb-check`](https://crates.io/crates/comb-check): refuses a loop in a netlist
+- [`vcd-facts`](https://crates.io/crates/vcd-facts): reads what a simulator recorded
+- [`const-export`](https://crates.io/crates/const-export): emits a Rust or C table instead
 
 ## License
 
