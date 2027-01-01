@@ -33,3 +33,7 @@ On any error, emit no Verilog.
 ## Out of scope
 
 Running the oracle, packing a table, emitting C, deriving a Prolog proof, simulating Verilog, sampling pins, and any claim that a matching Icarus run is a board measurement.
+
+## Does not prove
+
+A successful emit does not prove that the predicate is the right policy, that the sampled bits are the real system state, or that a board was wired to those port names.
