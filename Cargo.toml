@@ -1,6 +1,6 @@
 [package]
 name = "guard-verilog"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.77"
 license = "MIT OR Apache-2.0"
@@ -8,6 +8,7 @@ description = "Lower a checked frozen-guard Boolean expression to scalar Verilog
 readme = "README.md"
 repository = "https://github.com/SuperInstance/guard-verilog"
 homepage = "https://github.com/SuperInstance/guard-verilog"
+documentation = "https://docs.rs/guard-verilog"
 keywords = ["verilog", "boolean", "hdl", "guard"]
 categories = ["hardware-support"]
 
@@ -16,7 +17,7 @@ name = "guard_verilog"
 path = "src/lib.rs"
 
 [dependencies]
-frozen-guard = { path = "../frozen-guard", version = "0.1.2" }
+frozen-guard = "0.1.2"
 
 [lints.rust]
 unsafe_code = "forbid"
